@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offse
 
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:clamp(24px,4vw,56px);row-gap:0}
-.rub{padding:28px 0;border-top:2px solid var(--rule);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:14px;align-content:start;scroll-margin-top:24px}
+.rub{padding:28px 0;border-top:2px solid var(--rule);display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:14px;align-content:start;scroll-margin-top:24px}
 @supports not (grid-template-rows:subgrid){.rub{display:flex;flex-direction:column;gap:14px}}
 .recs{display:grid;gap:6px;align-content:start}
 .recs .lbl{font-weight:600;font-size:14px;color:var(--rust)}
@@ -198,7 +198,7 @@ const card=x=>{
  const head='<div class="head"><div class="num'+(x.h<0?' q':'')+'">'+(x.h<0?'?':num(x.k))+'</div><div><h2>'+esc(x.n)+'</h2><div class="place">'+esc(x.p)+'</div></div></div>';
  return '<article class="rub" id="'+x.k+'">'+head
  +'<span class="heat">'+[1,2,3].map(j=>'<i class="'+(j<=x.h?"on":"")+'"></i>').join("")+' '+heatWord[x.h]+'</span>'
- +'<dl><dt>Origins</dt><dd>'+esc(x.t)+'</dd><dt>What\'s in it</dt><dd>'+esc(x.i)+'</dd><dt>Reach for it when</dt><dd>'+esc(x.w)+'</dd></dl>'
+ +'<dl><dt>Origins</dt><dd>'+esc(x.t)+'</dd></dl><dl><dt>What\'s in it</dt><dd>'+esc(x.i)+'</dd></dl><dl><dt>Reach for it when</dt><dd>'+esc(x.w)+'</dd></dl>'
  +'<div class="recs"><div class="lbl">Recipes</div><ul class="recipes">'+x.x.map(([t,o,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+esc(t)+'<small>'+esc(o)+'</small></span><b>&rarr;</b></a></li>').join("")+'</ul></div>'+'<p class="srcs">'+(x.src.length?'Sources: '+x.src.map(([o,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o)+'</a>').join(", "):'')+'</p></article>';
 };
 const list=document.getElementById("list"),found=document.getElementById("found"),clr=document.getElementById("clear");
