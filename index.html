@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Global Grill Master Index</title>
-<meta name="claude:search" content="An index of fifteen essential spices and rubs from around the world for grilling and smoking. A clickable world map pins where each one comes from; tap a pin or a region to jump to its card, which gives its origins, linked sources, what's in it, when to reach for it and three varied linked recipes; filter by location, spice level or mood. Flat mid-century cookout poster look in cream, mustard and rust.">
+<meta name="claude:search" content="An index of fifteen essential spices and rubs from around the world for grilling and smoking. A clickable world map pins where each one comes from; tap a pin or a region to jump to its card, which gives a short description of the rub, when to reach for it and three varied linked recipes; filter by location, spice level or mood. Flat mid-century cookout poster look in cream, mustard and rust.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offse
 
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:clamp(24px,4vw,56px);row-gap:0}
-.rub{padding:28px 0;border-top:2px solid var(--rule);display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:14px;align-content:start;scroll-margin-top:24px}
+.rub{padding:28px 0;border-top:2px solid var(--rule);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:14px;align-content:start;scroll-margin-top:24px}
 @supports not (grid-template-rows:subgrid){.rub{display:flex;flex-direction:column;gap:14px}}
 .recs{display:grid;gap:6px;align-content:start}
 .recs .lbl{font-weight:600;font-size:14px;color:var(--rust)}
@@ -111,77 +111,77 @@ const PINS={"ras": [423.8, 131.7], "goch": [889, 115.5], "piri": [418, 103], "ha
 const R=[
  {k:"ras",m:["Warm & cozy"],n:"Ras el Hanout",p:"Morocco",r:"Africa",h:1,
   i:"Nutmeg, coriander, cumin, ginger, turmeric, cinnamon, paprika, cardamom, allspice, cloves",
-  t:"Ras el hanout means \"head of the shop\" in Arabic. It's a spice seller's best house blend, so the recipe changes from shop to shop and can include up to 40 spices.",src:[["SBS Food", "https://www.sbs.com.au/food/article/spice-merchant-diary-ras-el-hanout/9bh86asf8"], ["MasterClass", "https://www.masterclass.com/articles/ras-el-hanout-recipe"]],
+  t:"Ras el hanout means \"head of the shop\" in Arabic, meaning the best spice blend. Complex spicy and sweet ingredients include cumin, coriander, cayenne, ginger, turmeric, rose, cinnamon and cloves.",src:[["SBS Food", "https://www.sbs.com.au/food/article/spice-merchant-diary-ras-el-hanout/9bh86asf8"], ["MasterClass", "https://www.masterclass.com/articles/ras-el-hanout-recipe"]],
   w:"You want warm and fragrant, not hot.",
   x:[["Twelve-hour lamb shoulder","Food52","https://food52.com/recipes/65937-twelve-hour-lamb-shoulder-with-ras-el-hanout"],["Ras el hanout roasted carrots","MarocMama","https://marocmama.com/ras-al-hanout-roasted-carrot-recipe/"],["Grilled chicken quarters with ras el hanout","Food Network","https://www.foodnetwork.com/recipes/food-network-kitchen/grilled-chicken-quarters-with-ras-el-hanout-13176139"]]},
  {k:"goch",m:["Smoky","Fiery"],n:"Gochugaru",p:"Korea",r:"Asia",h:2,
   i:"Chili peppers, smoked and sweet paprika, cumin, garlic, mustard powder, pepper, cayenne",
-  t:"It's made with gochugaru, Korean chili flakes that are a little fruity and a little smoky. The best gochugaru is sun-dried and labeled 태양초 (taeyangcho).",src:[["Beyond Kimchee", "https://www.beyondkimchee.com/pantry/korean-chili-flakes/"], ["Just One Cookbook", "https://www.justonecookbook.com/gochugaru-korean-chili-flakes/"]],
+  t:"Red chili peppers called taeyangcho are the hot pepper in this blend, which is a little fruity and a little smoky. Combined with garlic and cumin, it elevates any dish.",src:[["Beyond Kimchee", "https://www.beyondkimchee.com/pantry/korean-chili-flakes/"], ["Just One Cookbook", "https://www.justonecookbook.com/gochugaru-korean-chili-flakes/"]],
   w:"You want sweet-smoky heat that isn't Texas-style.",
   x:[["Smoked gochujang ribs","The Meatwave","https://meatwave.com/recipes/smoked-gochujang-pork-ribs-recipe"],["Spicy pork bulgogi (jeyuk bokkeum)","Beyond Kimchee","https://www.beyondkimchee.com/spicy-korean-pork"],["Grilled gochujang chicken","My Korean Kitchen","https://mykoreankitchen.com/gochujang/"]]},
  {k:"piri",m:["Bright & zesty","Fiery"],n:"Piri Piri",p:"Portugal",r:"Europe",h:3,
   i:"Paprika, Aleppo chile, oregano, thyme, garlic, onion, cayenne",
-  t:"Piri piri is a small, hot chili grown in Mozambique. Portuguese settlers brought chilies from the Americas to Africa, and piri piri chicken became popular in Portugal's Algarve region in the late 1970s.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Piri_piri"], ["The Portugal News", "https://www.theportugalnews.com/news/2022-07-31/the-history-of-frango-piri-piri-where-does-it-come-from/69051"]],
+  t:"Portugal's most famous spice is a blend of Portuguese and African culinary traditions. Its bold and tangy flavor lends a good kick of heat, alongside oregano, garlic, onion and citrus. Works well as a dry rub or a marinade.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Piri_piri"], ["The Portugal News", "https://www.theportugalnews.com/news/2022-07-31/the-history-of-frango-piri-piri-where-does-it-come-from/69051"]],
   w:"You want bright, lemony, garlicky heat.",
   x:[["Spatchcocked piri piri chicken","Great British Chefs","https://www.greatbritishchefs.com/recipes/piri-piri-chicken-recipe"],["Portuguese grilled shrimp with piri piri","Leite's Culinaria","https://leitesculinaria.com/7582/recipes-portuguese-grilled-shrimp-with-hot-sauce.html"],["Roasted peri peri potatoes","Running to the Kitchen","https://www.runningtothekitchen.com/?p=20357"]]},
  {k:"tand",m:["Warm & cozy","Smoky"],n:"Tandoori Masala",p:"India",r:"Asia",h:1,
   i:"Tandoori blends usually include coriander, cumin, paprika, ginger and garlic",
-  t:"Tandoori masala is made for cooking in a tandoor, a clay oven. Chef Kundan Lal Gujral is credited with creating it in the 1920s at a restaurant in Peshawar. Mix it with butter and lemon for a quick marinade.",src:[["Wikipedia","https://en.wikipedia.org/wiki/Tandoori_masala"]],
+  t:"A fragrant blend of many spices, this classic Indian spice is used traditionally in the tandoor oven but is equally adaptable for the grill. Combine with butter and lemon for a great marinade.",src:[["Wikipedia","https://en.wikipedia.org/wiki/Tandoori_masala"]],
   w:"You want a classic grilled-chicken marinade.",
   x:[["Grilled tandoori chicken","The Woks of Life","https://thewoksoflife.com/grilled-tandoori-chicken/"],["Tandoori shrimp","Rasa Malaysia","https://rasamalaysia.com/tandoori-shrimp/"],["Roasted tandoori cauliflower","The Endless Meal","https://www.theendlessmeal.com/roasted-tandoori-cauliflower/"]]},
  {k:"har",m:["Fiery","Bright & zesty"],n:"Rose Harissa",p:"Tunisia",r:"Africa",h:2,
   i:"Caraway, coriander, cumin, star anise, garlic, paprika, dried tomato, Aleppo chile, rose petals",
-  t:"Harissa is a chili paste and Tunisia's national condiment, and this version adds dried rose petals. In 2022, UNESCO added Tunisian harissa to its list of cultural heritage.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Harissa"], ["UNESCO", "https://ich.unesco.org/en/RL/harissa-knowledge-skills-and-culinary-and-social-practices-01710"]],
+  t:"This hot and fragrant blend, as the name implies, is a blend of rose and chili that is common in Tunisia and other North African countries.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Harissa"], ["UNESCO", "https://ich.unesco.org/en/RL/harissa-knowledge-skills-and-culinary-and-social-practices-01710"]],
   w:"You want heat with something floral and unexpected.",
   x:[["Lamb chops with harissa yogurt","Feasting at Home","https://www.feastingathome.com/grilled-lamb-chops-with-harissa-yogurt"],["Harissa roasted carrots","Whole Foods Market","https://www.wholefoodsmarket.com/recipes/harissa-roasted-carrots"],["Harissa shakshuka","The Endless Meal","https://www.theendlessmeal.com/harissa-shakshuka/"]]},
  {k:"tik",m:["Warm & cozy"],n:"Tikka Masala",p:"India",r:"Asia",h:1,
   i:"Coriander, paprika, cumin, fenugreek, chili, ginger, turmeric, nutmeg, cinnamon, cardamom",
-  t:"Chicken tikka is chicken marinated in yogurt and cooked in a tandoor, a clay oven. Chicken tikka masala, with the creamy tomato sauce, came later, and a restaurant in Glasgow, Scotland, claims it invented the dish in the 1970s.",src:[["RecipeTin Eats", "https://www.recipetineats.com/chicken-tikka-masala/"], ["Wikipedia", "https://en.wikipedia.org/wiki/Chicken_tikka_masala"]],
+  t:"The sweeter counterpart to tandoori masala centers around paprika, ginger, nutmeg, cinnamon and cardamom, with a touch of chili for heat.",src:[["RecipeTin Eats", "https://www.recipetineats.com/chicken-tikka-masala/"], ["Wikipedia", "https://en.wikipedia.org/wiki/Chicken_tikka_masala"]],
   w:"You want comfort food with a little char.",
   x:[["Grilled chicken tikka","Saveur","https://www.saveur.com/grilled-chicken-tikka-kebabs-recipe"],["Paneer tikka kebabs","Food Network","https://www.foodnetwork.com/recipes/food-network-kitchen/paneer-tikka-kebabs-10035443"],["Chicken tikka masala","RecipeTin Eats","https://www.recipetineats.com/chicken-tikka-masala/"]]},
  {k:"thai",m:["Fresh & herby","Bright & zesty"],n:"Seven Spice",p:"Thailand",r:"Asia",h:2,
   i:"Garlic, onion, ginger, paprika, basil, lemongrass, coriander, cayenne, black pepper",
-  t:"Lemongrass is one of the main flavors in Thai cooking, including gai yang, Thai grilled chicken. Gai yang started as street food in Isaan, in northeastern Thailand.",src:[["RecipeTin Eats", "https://www.recipetineats.com/thai-grilled-chicken-gai-yang/"], ["SBS Food", "https://www.sbs.com.au/food/recipe/grilled-chicken-gai-yaang/aw8ax1hov"]],
+  t:"Lemongrass powder adds a bright citrus note to this blend, along with star anise, ginger, chili and garlic, which make a very aromatic blend.",src:[["RecipeTin Eats", "https://www.recipetineats.com/thai-grilled-chicken-gai-yang/"], ["SBS Food", "https://www.sbs.com.au/food/recipe/grilled-chicken-gai-yaang/aw8ax1hov"]],
   w:"You want fresh, herby and light.",
   x:[["Thai grilled chicken (gai yang)","The Woks of Life","https://thewoksoflife.com/thai-grilled-chicken-gai-yang/"],["Thai BBQ pork skewers (moo ping)","Hot Thai Kitchen","https://hot-thai-kitchen.com/bbq-pork-skewers"],["Grilled lemongrass shrimp","Feasting at Home","https://www.feastingathome.com/grilled-lemongrass-shrimp"]]},
  {k:"tos",m:["Fresh & herby"],n:"Cucina Toscana",p:"Italy",r:"Mediterranean",h:1,
   i:"Basil, garlic, rosemary, oregano, thyme, black pepper, parsley, red pepper flakes",
-  t:"Rosemary and garlic are a classic Tuscan combination. They're the main seasonings in arista, a traditional Tuscan pork roast.",src:[["Leite's Culinaria", "https://leitesculinaria.com/101313/recipes-porchetta.html"]],
+  t:"The savory, sunny flavors of this Mediterranean blend contain basil, oregano, thyme, rosemary, marjoram and a touch of chili and sea salt. It's so versatile it can be used on anything!",src:[["Leite's Culinaria", "https://leitesculinaria.com/101313/recipes-porchetta.html"]],
   w:"You want something familiar, but better than usual.",
   x:[["Bistecca alla fiorentina","MasterClass","https://www.masterclass.com/articles/bistecca-alla-fiorentina-recipe"],["Pork loin in the style of porchetta","Leite's Culinaria","https://leitesculinaria.com/101313/recipes-porchetta.html"],["Tuscan-style white beans","Saveur","https://www.saveur.com/article/Recipes/Tuscan-Style-White-Beans/"]]},
  {k:"birria",m:["Smoky","Warm & cozy"],n:"Birria",p:"Mexico",r:"Americas",h:2,
   i:"Oregano, cumin, coriander, cloves, nutmeg, cayenne, chili flakes, paprika",
-  t:"Birria started in Jalisco, Mexico, as goat stewed in a dried-chile broth. The name comes from an old Spanish word for something worthless, because the goat meat was tough and took hours to cook. Beef versions led to today's birria tacos.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Birria"], ["Food Network", "https://www.foodnetwork.com/how-to/packages/food-network-essentials/what-is-birria"]],
+  t:"Mexico's famous spice blend contains chili, cumin, oregano, cinnamon, cloves and bay leaf. Wonderful as a marinade or to flavor a broth.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Birria"], ["Food Network", "https://www.foodnetwork.com/how-to/packages/food-network-essentials/what-is-birria"]],
   w:"It's cold out and you have all afternoon.",
   x:[["Smoked birria tacos","Hey Grill Hey","https://heygrillhey.com/smoked-birria-tacos"],["Birria ramen","Chili Pepper Madness","https://www.chilipeppermadness.com/recipes/birria-ramen/"],["Chicken birria (birria de pollo)","Maricruz Avalos","https://www.maricruzavalos.com/chicken-birria-de-pollo/"]]},
  {k:"dill",m:["Fresh & herby","Bright & zesty"],n:"Dill Citrus",p:"Canada",r:"Americas",h:0,
   i:"Dill, marjoram, lemon pepper",
-  t:"This blend comes from Canada. Dill and lemon are a common pairing for fish, especially salmon.",src:[],
+  t:"Dill, citrus, pepper, chervil and sea salt create an herbaceous and fresh flavor profile that is versatile and wonderful in a vinaigrette or used as a rub.",src:[],
   w:"You want light and fresh, especially with fish.",
   x:[["Easy smoked salmon","Well Plated","https://www.wellplated.com/smoked-salmon/"],["Gravlax","NPR","https://www.npr.org/2012/03/21/149037468/gravlax"],["Grilled lemon dill chicken thighs","Grillin' with Dad","https://grillinwithdad.com/2025/06/grilled-lemon-dill-chicken-thighs/"]]},
  {k:"cajun",m:["Fiery","Smoky"],n:"Spicy Cajun",p:"United States",r:"Americas",h:2,
   i:"Oregano, cayenne, paprika, onion, garlic",
-  t:"Cajun food comes from French Acadians who moved to Louisiana in the 1700s. Blackening, cooking fish with a dark spice crust, was invented by chef Paul Prudhomme at his New Orleans restaurant, K-Paul's, in 1980.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Cajun_cuisine"], ["Hunter Angler Gardener Cook", "https://honest-food.net/blackened-catfish-recipe"]],
+  t:"A bold and spicy blend that combines the trifecta of Cajun cuisine: garlic, chili and onion. A staple of Louisiana cooking, it's used to season many foods.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Cajun_cuisine"], ["Hunter Angler Gardener Cook", "https://honest-food.net/blackened-catfish-recipe"]],
   w:"You want bold, peppery and a little loud.",
   x:[["Blackened catfish","Hunter Angler Gardener Cook","https://honest-food.net/blackened-catfish-recipe"],["Cajun chicken and sausage jambalaya","Chili Pepper Madness","https://www.chilipeppermadness.com/recipes/chicken-and-sausage-jambalaya/"],["Cajun shrimp and sausage skewers","Williams Sonoma","https://www.williams-sonoma.com/recipe/cajun-shrimp-and-sausage-skewers.html"]]},
  {k:"berb",m:["Fiery","Warm & cozy"],n:"Berbere",p:"Ethiopia",r:"Africa",h:3,
   i:"Cumin, ginger, paprika, fenugreek, coriander, cardamom, cloves, allspice, nutmeg, cayenne",
-  t:"Berbere means \"hot\" in Amharic. It's used in many Ethiopian stews, including doro wat, and every household makes it a little differently.",src:[["Saveur", "https://www.saveur.com/article/Recipes/Ethiopian-Spice-Mix"], ["SBS Food", "https://www.sbs.com.au/food/recipes/berbere"]],
+  t:"This fiery and earthy blend is the heart of Ethiopian cuisine and contains ten spices: cumin, ginger, paprika, fenugreek, coriander, cardamom, cloves, allspice, nutmeg and cayenne.",src:[["Saveur", "https://www.saveur.com/article/Recipes/Ethiopian-Spice-Mix"], ["SBS Food", "https://www.sbs.com.au/food/recipes/berbere"]],
   w:"You want deep, earthy heat.",
   x:[["Ethiopian berbere chicken curry","Get Inspired Everyday","https://getinspiredeveryday.com/food/ethiopian-berbere-chicken-curry/"],["Doro wat (spicy Ethiopian chicken stew)","The Daring Gourmet","https://www.daringgourmet.com/doro-wat-spicy-ethiopian-chicken-stew/"],["Berbere smoked beef ribs","Spiceology","https://spiceology.com/blogs/recipes/berbere-smoked-beef-ribs"]]},
  {k:"sant",m:["Fresh & herby","Bright & zesty"],n:"Santorini",p:"Greece",r:"Mediterranean",h:0,
   i:"Oregano, basil, parsley, marjoram, dill, lemon pepper, onion, garlic",
-  t:"This herb mix is named after the Greek island of Santorini. The island is known for sweet tomatoes that grow in volcanic soil, which are used in ntomatokeftedes, Greek tomato fritters.",src:[["Mary's Kouzina", "https://www.maryskouzina.com/ntomatokeftedes-greek-tomato-fritters/"]],
+  t:"With dill, savory herbs, onion, garlic and a touch of lemon, this Mediterranean blend lends a herby flavor to practically any dish.",src:[["Mary's Kouzina", "https://www.maryskouzina.com/ntomatokeftedes-greek-tomato-fritters/"]],
   w:"You want summer in the middle of winter.",
   x:[["Ntomatokeftedes","Mary's Kouzina","https://www.maryskouzina.com/ntomatokeftedes-greek-tomato-fritters/"],["Grilled pork souvlaki with fresh pita","Sunset","https://sunset.com/recipe/grilled-pork-souvlaki-fresh-pita"],["Greek lemon potatoes","RecipeTin Eats","https://www.recipetineats.com/greek-lemon-potatoes/"]]},
  {k:"shaw",m:["Warm & cozy","Smoky"],n:"Shawarma",p:"Lebanon",r:"Mediterranean",h:1,
   i:"Cumin, coriander, smoked paprika, turmeric, cinnamon, black pepper, cayenne",
-  t:"Shawarma is meat stacked on a vertical spit and roasted as it turns. The name comes from the word for \"turning.\"",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Shawarma"], ["Waitrose", "https://www.waitrose.com/ecom/content/inspiration/cooks--ingredients/cooks--ingredients-shawarma-spice-paste"]],
+  t:"Aromatic herbs and spices are the heart of this essential Middle Eastern blend. Used as a marinade, it provides wonderful flavor without a lot of heat.",src:[["Wikipedia", "https://en.wikipedia.org/wiki/Shawarma"], ["Waitrose", "https://www.waitrose.com/ecom/content/inspiration/cooks--ingredients/cooks--ingredients-shawarma-spice-paste"]],
   w:"You want warm spice without much heat.",
   x:[["Smoked chicken thigh shawarma","Kamado Joe","https://www.kamadojoe.com/blogs/recipes/smoked-chicken-thigh-shwarma"],["Cauliflower shawarma","The Mediterranean Dish","https://www.themediterraneandish.com/cauliflower-shawarma"],["Beef shawarma","Feel Good Foodie","https://feelgoodfoodie.net/recipe/beef-shawarma"]]},
  {k:"jam",m:["Warm & cozy"],n:"Jamaican Curry",p:"West Indies",r:"Americas",h:2,
   i:"Coriander, cumin, yellow mustard, fenugreek, allspice, black pepper, turmeric, ginger, nutmeg, chili, cinnamon",
-  t:"Jamaican curry powder uses a lot of allspice, which Jamaicans call pimento. Curry chicken is a common breakfast at cafés in Kingston.",src:[["Tasting Table", "https://www.tastingtable.com/1423092/jamaican-curry-powder-different-others"], ["Saveur", "https://www.saveur.com/article/recipes/Curried-Chicken"]],
+  t:"This curry is distinct due to a generous amount of allspice (pimento) berries and a generous amount of turmeric and ginger.",src:[["Tasting Table", "https://www.tastingtable.com/1423092/jamaican-curry-powder-different-others"], ["Saveur", "https://www.saveur.com/article/recipes/Curried-Chicken"]],
   w:"You want something warm and golden.",
   x:[["Jamaican chickpea curry","Sweet Potato Soul","https://sweetpotatosoul.com/jamaican-chickpea-curry/"],["Jamaican goat curry","NPR","https://www.npr.org/2012/02/07/146527674/jamaican-goat-curry"],["Jamaican curry chicken","The Kitchn","https://www.thekitchn.com/jamaican-chicken-curry-recipe-23580119"]]}
 ];
@@ -198,8 +198,8 @@ const card=x=>{
  const head='<div class="head"><div class="num'+(x.h<0?' q':'')+'">'+(x.h<0?'?':num(x.k))+'</div><div><h2>'+esc(x.n)+'</h2><div class="place">'+esc(x.p)+'</div></div></div>';
  return '<article class="rub" id="'+x.k+'">'+head
  +'<span class="heat">'+[1,2,3].map(j=>'<i class="'+(j<=x.h?"on":"")+'"></i>').join("")+' '+heatWord[x.h]+'</span>'
- +'<dl><dt>Origins</dt><dd>'+esc(x.t)+'</dd></dl><dl><dt>What\'s in it</dt><dd>'+esc(x.i)+'</dd></dl><dl><dt>Reach for it when</dt><dd>'+esc(x.w)+'</dd></dl>'
- +'<div class="recs"><div class="lbl">Recipes</div><ul class="recipes">'+x.x.map(([t,o,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+esc(t)+'<small>'+esc(o)+'</small></span><b>&rarr;</b></a></li>').join("")+'</ul></div>'+'<p class="srcs">'+(x.src.length?'Sources: '+x.src.map(([o,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o)+'</a>').join(", "):'')+'</p></article>';
+ +'<dl><dt>What\'s the Rub?</dt><dd>'+esc(x.t)+'</dd></dl><dl><dt>Reach for it when</dt><dd>'+esc(x.w)+'</dd></dl>'
+ +'<div class="recs"><div class="lbl">Recipes</div><ul class="recipes">'+x.x.map(([t,o,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+esc(t)+'<small>'+esc(o)+'</small></span><b>&rarr;</b></a></li>').join("")+'</ul></div></article>';
 };
 const list=document.getElementById("list"),found=document.getElementById("found"),clr=document.getElementById("clear");
 const sel={fc:document.getElementById("fc"),fh:document.getElementById("fh"),fm:document.getElementById("fm")};
